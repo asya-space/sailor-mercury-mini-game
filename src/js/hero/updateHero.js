@@ -1,5 +1,5 @@
 import { hero } from './hero.js';
-import { WORLD_WIDTH, WORLD_HEIGHT, ctx } from '../utils/canvas.js';
+import { WORLD_WIDTH, WORLD_HEIGHT } from '../utils/canvas.js';
 import { GROUND_Y, GRAVITY } from '../constants.js';
 import { platforms } from '../world/platforms.js';
 import { enemies } from '../enemies/createEnemies.js';

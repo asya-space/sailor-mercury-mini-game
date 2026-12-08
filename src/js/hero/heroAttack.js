@@ -5,7 +5,7 @@ import { cameraX } from '../game/camera.js';
 
 import { stick } from '../../assets/images.js';
 import { drawBalls, spawnAttacks } from '../utils/functions.js';
-import { checkHeroAttackHits } from '../game/combat.js';
+import { enemiesTakeDamage } from '../game/combat.js';
 
 let heroProjectiles = [];
 export function drawMoonStick(ctx) {
@@ -71,7 +71,7 @@ function updateHeroAttacks() {
     heroProjectiles.forEach((item) => {
             item.x += item.speed;
     });
-    checkHeroAttackHits();
+    enemiesTakeDamage();
 };
 
 export { heroProjectiles, drawCharge, drawHeroAttack, updateHeroAttacks }
