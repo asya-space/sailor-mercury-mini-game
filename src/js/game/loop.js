@@ -20,7 +20,7 @@ import { bossProjectiles } from '../boss/boss.js';
 
 import { boss } from '../boss/boss.js';
 // combat
-import { checkEnemyAttackHits } from './combat.js';
+import { heroTakesDamage } from './combat.js';
 import { drawParticles, updateParticles } from '../effects/particles.js';
 // UI
 import { drawHeroHpBar, drawBossHpBar } from '../UI/drawHealthBar.js';
@@ -37,8 +37,8 @@ function update() {
     updateEnemyProjectile(bossProjectiles);
     updateParticles();
     
-    checkEnemyAttackHits(enemyProjectiles, hero);
-    checkEnemyAttackHits(monsterProjectiles, hero);
+    //heroTakesDamage(enemyProjectiles, hero); // temporary off
+    //heroTakesDamage(monsterProjectiles, hero);
 };
 
 function draw() {
