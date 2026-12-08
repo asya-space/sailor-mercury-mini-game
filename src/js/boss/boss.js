@@ -93,7 +93,7 @@ class Boss extends Enemy {
         this.shotTimer = 0;
         this.cooldownTimer = 120;
     }
-
+ 
     update() {
         this.move();
         this.checkTarget();
