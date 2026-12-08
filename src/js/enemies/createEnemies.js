@@ -1,7 +1,6 @@
 import { platforms } from '../world/platforms.js';
 import { enemy1, enemy2, enemy3, enemy4 } from '../../assets/images.js';
 import { AirEnemy, GroundMonster, Monster } from './enemyData.js';
-import { ctx, canvas } from '../utils/canvas.js';
 
 const enemies = [],
       monsterProjectiles = [];
