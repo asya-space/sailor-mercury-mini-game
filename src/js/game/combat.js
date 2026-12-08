@@ -3,25 +3,28 @@ import { enemies } from '../enemies/createEnemies';
 import { spawnParticles } from '../effects/particles';
 import { removeItem } from '../utils/functions';
 import { spawnHeroDeath } from '../effects/particles';
+import { boss } from '../boss/boss';
 
-// hero's attacking
-function checkHeroAttackHits() {
+function enemiesTakeDamage() {
     const ballsToRemove = [],
           deadEnemies = [];
+
+    const projectileHitsTarget = (ball, target) =>
+        ball.x + 6 > target.x
+        && ball.x - 6 < target.x + target.w
+        && ball.y + 6 > target.y
+        && ball.y - 6 < target.h + target.y;
+
     heroProjectiles.forEach(ball => {
         for (const enemy of enemies) {
-            if (ball.x + 6 > enemy.x
-                && ball.x - 6 < enemy.x + enemy.w
-                && ball.y + 6 > enemy.y
-                && ball.y - 6 < enemy.h + enemy.y
-            ) {
+            if (projectileHitsTarget(ball, enemy)) {
                 enemy.hp -= ball.damage;
                 enemy.hpBarTimer = 100;
                 ballsToRemove.push(ball);
 
                 if (enemy.hp <= 0) {
                     enemy.alive = false;
-                    spawnParticles(// x, y, color, count, speed
+                    spawnParticles(             // x, y, color, count, speed
                         enemy.x + enemy.w / 2,
                         enemy.y + enemy.h / 2,
                         enemy.deathColor,
@@ -31,18 +34,27 @@ function checkHeroAttackHits() {
                     deadEnemies.push(enemy);
                 };
 
-                break; // one ball hit enemy - ok. that's all, look at the next ball
+                break;                          // one ball hit enemy - ok. that's all, look at the next ball
             };
-
         };
+
+        if (projectileHitsTarget(ball, boss)) {
+            boss.hp -= Math.ceil(ball.damage / 5); // good. that's enough difficult
+            ballsToRemove.push(ball);
+            if (boss.hp <= 0) {
+                boss.alive = false;
+                deadEnemies.push(boss);
+            }
+        }
     });
 
+    console.log(boss.hp);
     removeItem(ballsToRemove, heroProjectiles); // delete used hero's balls
-    removeItem(deadEnemies, enemies); // delete death enemies
+    removeItem(deadEnemies, enemies, boss);     // delete death enemies
 };
 
 // enemies attacking
-function checkEnemyAttackHits(projectiles, hero) {
+function heroTakesDamage(projectiles, hero) {
     const attackToRemove = [];
     projectiles.forEach(attack => {
         if (attack.x < hero.x + hero.w
@@ -60,4 +72,4 @@ function checkEnemyAttackHits(projectiles, hero) {
     });
     removeItem(attackToRemove, projectiles);
 };
-export { checkHeroAttackHits, checkEnemyAttackHits };
+export { enemiesTakeDamage, heroTakesDamage };
