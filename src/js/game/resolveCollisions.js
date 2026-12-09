@@ -10,11 +10,14 @@ function resolveCollisions(hero, enemy) {
           heroCtrY = (hero.y + hero.h) / 2,
           enemyCtrX = (enemy.x + enemy.w) / 2,
           enemyCtrY = (enemy.y + enemy.h) / 2;
+
     // how big is the overlap?
     const overlapX = (heroCtrX < enemyCtrX) ? (hero.x + hero.w - enemy.x) : (enemy.x + enemy.w - hero.x),
           overlapY = (heroCtrY < enemyCtrY) ? (hero.y + hero.h - enemy.y) : (enemy.y + enemy.h - hero.y);
+
     // fix just one asix
     if (overlapX < overlapY) {
+
     // horizontal collision
         if (heroCtrX < enemyCtrX) {
             hero.x -= overlapX;
@@ -22,6 +25,7 @@ function resolveCollisions(hero, enemy) {
             hero.x += overlapX;
         };
     } else {
+        
     // vertical collision
         if (heroCtrY < enemyCtrY) {
             hero.y -= overlapY;
