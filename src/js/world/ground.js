@@ -7,15 +7,20 @@ const ground = [];
 
 export const createGround = () => {
     ground.length = 0;
-    ground.push({ x: 0, y: GROUND_Y, w: WORLD_WIDTH, h: 45 });
+    ground.push(
+        { x: 0, y: GROUND_Y, w: 1000, h: 45},
+        { x: 1300, y: GROUND_Y, w: 1400, h: 45 },
+        { x: 2900, y: GROUND_Y, w: 500, h: 45 },
+        { x: 3400, y: GROUND_Y, w: 900, h: 45 },
+        { x: 4500, y: GROUND_Y, w: 1000, h: 45}
+    );
 };
 
 export function drawGround() {
-    const tileSize = 45;
-    const startX = Math.floor(cameraX / tileSize) * tileSize;
-    const endX = cameraX + canvas.width + tileSize;
-
-    for (let x = startX; x < endX; x += tileSize) {
-        ctx.drawImage(basic, x - cameraX, GROUND_Y, tileSize, tileSize);
-    }
+   const tileSize = 45;
+   ground.forEach(segment => {
+        for (let x = segment.x; x < segment.x + segment.w; x += tileSize) {
+            ctx.drawImage(basic, x - cameraX, GROUND_Y, tileSize, tileSize);
+        }
+   });
 }
