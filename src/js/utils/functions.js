@@ -67,6 +67,13 @@ function weaponStartY(enemy) {
     return enemy.y + enemy.weaponOffsetY;
 };
 
+// no needs ti use curly breaks
+const isColliding = (a, b) =>
+    a.x < b.x + b.w &&
+    a.x + a.w > b.x &&
+    a.y < b.y + b.h &&
+    a.y + a.h > b.y;
+
 export { 
     drawBalls, 
     spawnAttacks, 
@@ -74,5 +81,6 @@ export {
     getTargetHeroY, 
     weaponStartX, 
     weaponStartY,
+    isColliding,
     removeItem
 }
