@@ -19,6 +19,7 @@ import { updateEnemyProjectile, updateMonsterProjectiles } from '../enemies/upda
 import { bossProjectiles } from '../boss/boss.js';
 
 import { boss } from '../boss/boss.js';
+
 // combat
 import { heroTakesDamage } from './combat.js';
 import { drawParticles, updateParticles } from '../effects/particles.js';
@@ -31,14 +32,15 @@ function update() {
     updateCamera();
     updateHeroAttacks();
     enemies.forEach(enemy => enemy.update());
-    updateEnemyProjectile(enemyProjectiles); // GroundMonster + AirMonster
-    updateMonsterProjectiles(monsterProjectiles); // catMonster + blueMonster
+    updateEnemyProjectile(enemyProjectiles);        // GroundMonster + AirMonster
+    updateMonsterProjectiles(monsterProjectiles);   // catMonster + blueMonster
     boss.update();
     updateEnemyProjectile(bossProjectiles);
     updateParticles();
     
     //heroTakesDamage(enemyProjectiles, hero); // temporary off
     //heroTakesDamage(monsterProjectiles, hero);
+    //heroTakesDamage(bossProjectiles, hero); //
 };
 
 function draw() {
@@ -53,7 +55,7 @@ function draw() {
 
     drawHeroAttack();
     enemies.forEach(enemy => enemy.draw())
-    drawWeapon(enemyProjectiles); // GroundMonster + AirMonster
+    drawWeapon(enemyProjectiles);          // GroundMonster + AirMonster
     drawMonstersBalls(monsterProjectiles); // catMonster + blueMonster
     boss.draw(ctx);
     drawWeapon(bossProjectiles);
