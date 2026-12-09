@@ -37,6 +37,13 @@ function enemiesTakeDamage() {
             ballsToRemove.push(ball);
             if (boss.hp <= 0) {
                 boss.alive = false;
+                spawnParticles(             // x, y, color, count, speed
+                        boss.x + boss.w / 2,
+                        boss.y + boss.h / 2,
+                        boss.deathColor,
+                        15,
+                        2
+                );
                 deadEnemies.push(boss);
             }
         }
