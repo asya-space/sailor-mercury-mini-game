@@ -1,8 +1,9 @@
 import { hero } from '../hero/hero.js';
+
 import { ctx } from './canvas.js';
 import { cameraX } from '../game/camera.js';
-// delete elements from array after attack or when the enemy was died
 
+// delete elements from array after attack or when the enemy was died
 function removeItem(array, array2) {
     array.forEach(el => {
         const index = array2.indexOf(el);
@@ -13,6 +14,7 @@ function removeItem(array, array2) {
 };
 // balls attacks
 function drawBalls(x, y, glowColor, color) {
+
     //if (hero.cooldown <= 0) return;
     const highlightX = x - cameraX - 2,
           highlightY = y - 2,
@@ -26,6 +28,7 @@ function drawBalls(x, y, glowColor, color) {
 
     ctx.fillStyle = color;
     ctx.fill();
+
     // white light on the ball
     ctx.beginPath();
     ctx.arc(highlightX, highlightY, highlightRadius, 0, Math.PI * highlightRadius);
@@ -67,12 +70,28 @@ function weaponStartY(enemy) {
     return enemy.y + enemy.weaponOffsetY;
 };
 
-// no needs ti use curly breaks
+// no needs to use curly breaks
 const isColliding = (a, b) =>
     a.x < b.x + b.w &&
     a.x + a.w > b.x &&
     a.y < b.y + b.h &&
     a.y + a.h > b.y;
+
+function collidingWithArea(area, hero) {
+    area.forEach((section) => {
+        const collisionWithPlatform = 
+            hero.x < section.x + section.w 
+            && hero.x + hero.w > section.x 
+            && hero.y + hero.h >= section.y 
+            && hero.y + hero.h <= section.y + hero.velocityY;
+
+        if (hero.velocityY > 0 && collisionWithPlatform) {
+            hero.y = section.y - hero.h;
+            hero.velocityY = 0;
+            hero.onGround = true;
+        };
+    });
+}
 
 export { 
     drawBalls, 
@@ -82,5 +101,6 @@ export {
     weaponStartX, 
     weaponStartY,
     isColliding,
-    removeItem
+    removeItem,
+    collidingWithArea
 }
