@@ -18,12 +18,12 @@ class Boss extends Enemy {
         this.w = h * bossImg.ratio;
         this.hp = 200;
         this.maxHp = 200;
-        this.phase = 1;
         this.state = 'fly';
         this.area = area;
         this.target = this.getRandomTarget();
         this.cooldown = 0;
-        this.isCharging = 0;
+        this.isCharging = 0,
+        this.deathColor = '#dfb1e1'
     }
 
     draw(ctx) {
@@ -65,8 +65,10 @@ class Boss extends Enemy {
             img: bossStar,
             x: this.x,
             y: this.y,
+            w: 20,
+            h: 20,
             speed: weaponSpeed,
-            damage: 20,
+            damage: 5,
             vx: Math.cos(angle) * weaponSpeed,
             vy: Math.sin(angle) * weaponSpeed
         };
