@@ -1,6 +1,6 @@
 import { hero } from './hero.js';
 import { WORLD_WIDTH, WORLD_HEIGHT } from '../utils/canvas.js';
-import { GRAVITY } from '../constants.js';
+import { GRAVITY, GROUND_Y } from '../constants.js';
 import { platforms } from '../world/platforms.js';
 import { ground } from '../world/ground.js';
 
@@ -36,6 +36,5 @@ export function updateHero() {
     for (const enemy of enemies) {
         resolveCollisions(hero, enemy);
     };
-
     resolveCollisions(hero, boss);
 }

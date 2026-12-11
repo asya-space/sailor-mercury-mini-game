@@ -7,7 +7,7 @@ export const hero = {
     y: 365,
     w: heroW,
     h: heroH,
-    hp: 100,
+    hp: 1,
     maxHp: 100,
     speed: 5, // speed for moving
     velocityX: 0,
