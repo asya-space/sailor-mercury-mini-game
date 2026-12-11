@@ -1,0 +1,69 @@
+@use '../_abstracts/var.scss';
+@use '../_abstracts/mix.scss';
+
+.faile {
+    position: var.$fix;
+    inset: 0;
+    display: var.$flx;
+    justify-content: var.$ctr;
+    align-items: var.$ctr;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+
+    &__content {
+        width: min(500px, 900vw);
+        padding: 2rem;
+        border-radius: 20px;
+        background: linear-gradient(180deg,#25113d,#12071d);
+        border: 3px solid #ff69b4;
+        box-shadow:
+                0 0 20px #ff69b4,
+                0 0 60px rgba(255,105,180,0.3);
+
+        text-align: var.$ctr;
+    }
+
+    &__title {
+        margin-bottom: 20px;
+        color: #ff69b4;
+        font-family: var.$title();
+        font-weight: 400;
+        font-style: normal;
+        font-size: 2rem;
+    }
+
+    &__subtitle {
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+        color: #ffffff;
+    }
+
+    &__recap {
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+        color: #d7c0ff;
+    }
+
+    &__up {
+        color: #ffd700;
+        font-weight: bold;
+    }
+
+    &__btn {
+        margin-top: 1rem;
+        padding: 12px 24px;
+        font-family: var.$title();
+        font-weight: bold;
+        border: none;
+        border-radius: 9px;
+        cursor: pointer;
+        background: linear-gradient(90deg,#ff69b4,#ffb6d9);
+        color: #4a246f;
+        transition: transform .2s;
+        
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+}

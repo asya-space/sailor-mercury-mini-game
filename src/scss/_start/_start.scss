@@ -1,0 +1,19 @@
+@use '../_abstracts/var.scss';
+@use '../_abstracts/mix.scss';
+
+.start {
+    position: var.$fix();
+    inset: 0;
+    display: var.$flx();
+    justify-content: var.$ctr;
+    align-items: var.$ctr;
+    gap: 1rem;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+
+    &__title {
+        text-shadow: 0 0 15px #87cefa;
+        color: #87cefa;
+    }
+}
