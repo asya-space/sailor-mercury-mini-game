@@ -5,6 +5,8 @@ import { removeItem, isColliding } from '../utils/functions';
 
 import { boss } from '../boss/boss';
 
+import { game, gameOver } from '../game/state';
+
 function enemiesTakeDamage() {
     const ballsToRemove = [],
           deadEnemies = [];
@@ -35,19 +37,13 @@ function enemiesTakeDamage() {
         if (boss.hp > 0 && isColliding(ball, boss)) {
             boss.hp -= ball.damage * 0.1; // good. that's enough difficult
             ballsToRemove.push(ball);
-            if (boss.hp <= 0) {
-                boss.alive = false;
-                spawnParticles(             // x, y, color, count, speed
-                        boss.x + boss.w / 2,
-                        boss.y + boss.h / 2,
-                        boss.deathColor,
-                        15,
-                        2
-                );
-                deadEnemies.push(boss);
+            
+            if (boss.hp <= 0 && !boss.isDead) {
+                boss.die();
             }
-        }
-    });
+            deadEnemies.push(boss);
+            }
+        });
 
     removeItem(ballsToRemove, heroProjectiles); // delete used hero's balls
     removeItem(deadEnemies, enemies, boss);     // delete death enemies
@@ -63,6 +59,9 @@ function heroTakesDamage(projectiles, hero) {
                 if (hero.hp <= 0 && hero.alive) {
                     hero.alive = false;
                     spawnHeroDeath(hero);
+
+                    game.state = 'gameOver';
+                    gameOver();
                 };
                 attackToRemove.push(attack);
             };
