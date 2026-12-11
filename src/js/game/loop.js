@@ -27,7 +27,11 @@ import { drawParticles, updateParticles } from '../effects/particles.js';
 import { drawHeroHpBar, drawBossHpBar } from '../UI/drawHealthBar.js';
 import { drawRemainingMonsters } from '../UI/remainingMosnters.js';
 
+import { game } from '../game/state.js';
+
 function update() {
+    if (game.state !== 'playing') return;
+    //if (gameState )
     updateHero();
     updateCamera();
     updateHeroAttacks();
@@ -38,9 +42,9 @@ function update() {
     updateEnemyProjectile(bossProjectiles);
     updateParticles();
     
-    //heroTakesDamage(enemyProjectiles, hero); // temporary off
-    //heroTakesDamage(monsterProjectiles, hero);
-    //heroTakesDamage(bossProjectiles, hero); //
+    heroTakesDamage(enemyProjectiles, hero);
+    heroTakesDamage(monsterProjectiles, hero);
+    heroTakesDamage(bossProjectiles, hero);
 };
 
 function draw() {
