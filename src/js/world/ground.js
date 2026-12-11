@@ -10,24 +10,6 @@ const ground = [];
         {x: 4250, w: 50, h:10}
     ]; */
 
-function drawHoleHints() {
-    holes.forEach(hole => {
-        ctx.save();
-
-        ctx.globalAlpha = 0.25;
-        ctx.fillStyle = '#8b12e1';
-
-        ctx.fillRect(
-            hole.x - cameraX,
-            GROUND_Y,
-            hole.w,
-            10
-        );
-
-        ctx.restore();
-    });
-}
-
 const createGround = () => {
     ground.length = 0;
     ground.push(
@@ -44,8 +26,6 @@ function drawGround() {
         for (let x = segment.x; x < segment.x + segment.w; x += tileSize) {
             ctx.drawImage(basic, x - cameraX, GROUND_Y, tileSize, tileSize);
         };
-
-        // drawHoleHints();
    });
 }
 
