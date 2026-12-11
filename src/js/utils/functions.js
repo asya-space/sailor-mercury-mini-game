@@ -89,8 +89,34 @@ function collidingWithArea(area, hero) {
             hero.y = section.y - hero.h;
             hero.velocityY = 0;
             hero.onGround = true;
-        };
+        }; 
     });
+}
+
+function drawStar(ctx, x, y, radius) {
+    ctx.beginPath();
+
+    for (let i = 0; i < 5; i++) {
+        const outerAngle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        const innerAngle = outerAngle + Math.PI / 5;
+
+        const outerX = x + Math.cos(outerAngle) * radius;
+        const outerY = y + Math.sin(outerAngle) * radius;
+
+        const innerX = x + Math.cos(innerAngle) * radius * 0.4;
+        const innerY = y + Math.sin(innerAngle) * radius * 0.4;
+
+        if (i === 0) {
+            ctx.moveTo(outerX, outerY);
+        } else {
+            ctx.lineTo(outerX, outerY);
+        }
+
+        ctx.lineTo(innerX, innerY);
+    }
+
+    ctx.closePath();
+    ctx.fill();
 }
 
 export { 
@@ -102,5 +128,6 @@ export {
     weaponStartY,
     isColliding,
     removeItem,
-    collidingWithArea
+    collidingWithArea,
+    drawStar
 }
