@@ -4,33 +4,45 @@
         <meta charset="UTF-8" />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
         <title>sailor-mercury-mini-game</title>
     </head>
     <body>
         <main>
-            <div class="game-background"></div>
+            <div class="game-background">
+                <canvas id="stars"></canvas>
+            </div>
             <div class="container">
                 <canvas class="canvas" width="900" height="550"></canvas>
                 <div class="start">
-                    <h1 class="start__title">🌙 Sailor Mercury 🌙</h1>
-                    <h2 class="start__subtitle">Platform Adventure</h2>
-                    <p class="start__character">Ami Mizuno is the Sailor Mercury, fights against dark forces!</p>
-                    <p class="start__instruction">Jump on platforms, defeat enemies, and win the boss!</p>
-                    <div class="start__controls">
-                        <p>A ⬅️, D ➡️ — Moving | W ⬆️ — Jump | SPACE — Wand attack</p>
+                    <div class="start__content">
+                        <h1 class="start__title">🌙 Sailor Mercury 🌙</h1>
+                        <h2 class="start__subtitle">Battle Against Nehelenia</h2>
+                        <p class="start__character">Ami Mizuno must face the forces of darkness and stop Nehelenia's invasion.</p>
+                        <p class="start__instruction"> Defeat monsters, survive dangerous platforms, and confront the final boss!</p>
+                        <div class="start__controls">
+                            <p>⬅️ A | ➡️ D | ⬆️ W</p>
+                            <p>✨ SPACE - Mercury Attack</p>
+                        </div>
+                        <button class="start__btn">Start Adventure ✨</button>
                     </div>
-                    <button class="start__btn">Start</button>
+                    </div>
                 </div>
 
-                <div class="faile">
-                    <h2 class="faile__title">💀 Game Over 💀</h2>
-                    <h2 class="faile__subtitle">Sailor Mercury has fallen...</h2>
-                    <p class="faile__recap">The darkness was stronger...</p>
-                    <p class="faile__up" style="color:#ff69b4;">But she'll be back</p>
-                    <button class="faile__btn">Try again</button>
+                <div class="faile hidden">
+                    <div class="faile__content">
+                        <h2 class="faile__title">💀 Game Over 💀</h2>
+                        <h2 class="faile__subtitle">Sailor Mercury has fallen...</h2>
+                        <p class="faile__recap">Nehelenia has won this battle...</p>
+                        <p class="faile__up" style="color:#ff69b4;">But she'll be back</p>
+                        <button class="faile__btn">Retry?</button>
+                    </div>
                 </div>
 
-                <div class="winner">
+                <div class="winner hidden">
                     <h2 class="winner__title">🌟 Victory! 🌟</h2>
                     <h2 class="winner__subtitle">The darkness receded!</h2>
                     <p class="winner__recup">Sailor Mercury has defeated the Dark Lord!</p>
