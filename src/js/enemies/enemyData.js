@@ -64,9 +64,14 @@ class Enemy {
 
     drawHpBar() {
         if (this.hpBarTimer <= 0) return;
-        const barWidth = this.w,
-              barHeight = 5,
+        let barWidth = this.w;
+        const barHeight = 5,
               hpPercent = Math.max(0, this.hp / this.maxHp);
+
+        if (this.w === 100) {
+            barWidth = this.w / 2;
+        }
+
         ctx.fillStyle = '#333';
         ctx.fillRect(
             this.x - cameraX,
